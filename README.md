@@ -104,3 +104,21 @@ ORDER BY TransactionTimestamp DESC;
 ## Project boundaries
 
 The partner services do not implement NCB authentication, NCB account management, the banking UI, or NCB balance deductions. Person 2 can call the stable JSON routes above from the banking workflow and use the `newBalance`/transaction fields for the partner-credit result.
+
+
+## Project Documents
+All documents are in the `Docs/` folder:
+- CIT4009_Scenario1_BRD.docx – Business Requirements Document
+- CIT4009_Scenario1_Solution_Design.docx – Solution Design Document
+- CIT4009_Scenario1_Implementation_Instructions.docx – setup, test and demo steps
+- ERD_3NF.png – entity relationship diagram
+
+## Database Setup
+Run the scripts in `BillPaymentWebApp/BillPaymentWebApp/Database/` in this order:
+1. `001_partner_schema.sql` – creates the database and partner tables
+2. `002_partner_seed.sql` – seeds FLOW and SAGICOR test accounts
+3. `003_jambank_schema.sql` – creates bank tables (also runs automatically on app start)
+4. `004_3nf_alignment.sql` – users and billers tables, foreign keys, indexes (3NF)
+5. `005_reset_demo_data.sql` – demo only: resets balances and clears transactions
+
+Demo login: `testuser` / `password123`. Full steps are in the Implementation Instructions.
